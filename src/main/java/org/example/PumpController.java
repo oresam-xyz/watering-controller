@@ -1,6 +1,5 @@
 package org.example;
 
-import com.pi4j.Pi4J;
 import com.pi4j.context.Context;
 import com.pi4j.io.gpio.digital.DigitalOutput;
 import com.pi4j.io.gpio.digital.DigitalOutputConfig;
@@ -8,11 +7,15 @@ import com.pi4j.io.gpio.digital.DigitalState;
 
 public class PumpController {
     private static final int PUMP_PIN = 2;
+    private static final int PUMP_TIME_MS = 1000;
+    private Context pi4j;
+    private final DigitalOutputConfig pumpControllerConfig;
+    DigitalOutput pumpController;
 
-    public static void main() {
-        Context pi4j = Pi4J.newAutoContext();
+    PumpController(Context context) {
+        pi4j = context;
 
-        DigitalOutputConfig pumpControllerConfig = DigitalOutput.newConfigBuilder(pi4j)
+        pumpControllerConfig = DigitalOutput.newConfigBuilder(pi4j)
                 .id("pump-controller")
                 .address(PUMP_PIN)
                 .shutdown(DigitalState.LOW)
@@ -20,15 +23,28 @@ public class PumpController {
                 .provider("pigpio-digital-output")
                 .build();
 
-        DigitalOutput pumpController = pi4j.create(pumpControllerConfig);
+        pumpController = pi4j.create(pumpControllerConfig);
+    }
 
+    public void run() {
         try {
-            pumpController.high();
-            Thread.sleep(1000);
-            pumpController.low();
+            start();
+            Thread.sleep(PUMP_TIME_MS);
+            stop();
         } catch (InterruptedException e) {
-            throw new RuntimeException(e);
+            System.out.println("Could not run pump: " + e.toString());
         }
+    }
 
+    private void start() {
+        System.out.println("Activating pump");
+        pumpController.high();
+        System.out.println("Pump has been activated.");
+    }
+
+    private void stop() {
+        System.out.println("Deactivating pump");
+        pumpController.low();
+        System.out.println("Pump has been deactivated." );
     }
 }
