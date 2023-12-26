@@ -20,7 +20,6 @@ public class PumpController {
                 .address(PUMP_PIN)
                 .shutdown(DigitalState.LOW)
                 .initial(DigitalState.LOW)
-                .provider("pigpio-digital-output")
                 .build();
 
         pumpController = pi4j.create(pumpControllerConfig);
