@@ -69,7 +69,7 @@
                 <version>3.5.1</version>
                 <configuration>
                     <!-- put your configurations here -->
-                    <createDepencyReducedPom>false</createDepencyReducedPom>
+                    <createDependencyReducedPom>false</createDependencyReducedPom>
                 </configuration>
                 <executions>
                     <execution>
