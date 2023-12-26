@@ -6,7 +6,7 @@ import com.pi4j.io.gpio.digital.DigitalOutputConfig;
 import com.pi4j.io.gpio.digital.DigitalState;
 
 public class PumpController {
-    private static final int PUMP_PIN = 8;
+    private static final int PUMP_PIN = 4;
     private static final int PUMP_TIME_MS = 1000;
     private Context pi4j;
     private final DigitalOutputConfig pumpControllerConfig;

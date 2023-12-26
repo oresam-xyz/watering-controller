@@ -8,8 +8,8 @@
     <groupId>com.example</groupId>
     <artifactId>WateringController</artifactId>
     <version>1.0-SNAPSHOT</version>
-    <name>My Project</name>
-    <description>A brief description of your project goes here</description>
+    <name>WateringController</name>
+    <description>Controls the balcony Watering system</description>
 
     <!-- Project Properties -->
     <properties>
