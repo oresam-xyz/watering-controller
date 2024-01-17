@@ -1,26 +1,43 @@
 package org.example;
 
-import com.pi4j.context.Context;
-import com.pi4j.io.gpio.digital.DigitalInput;
-import com.pi4j.io.gpio.digital.DigitalInputConfig;
-import com.pi4j.io.gpio.digital.PullResistance;
+import com.diozero.api.*;
+import com.diozero.api.function.DeviceEventConsumer;
 
 public class MoistureController {
-    private static final int MOISTURE_CONTROLLER_PIN = 2;
-    private Context pi4j;
+    private static final int MOISTURE_CONTROLLER_ANALOG_PIN = 17;
+    private static final int MOISTURE_CONTROLLER_DIGITAL_PIN = 27;
 
-    MoistureController(Context context) {
-        pi4j = context;
+    private final AnalogInputDevice analogMoisture;
+    private final DigitalInputDevice digitalMoisture;
+
+    MoistureController() {
+        AnalogInputDevice analogMoistureTemp;
+        try {
+            analogMoistureTemp = new AnalogInputDevice(MOISTURE_CONTROLLER_ANALOG_PIN);
+        } catch (RuntimeIOException ex) {
+            analogMoistureTemp = null;
+            System.err.println("Error adding analog moisture sensor: " + ex);
+        }
+        analogMoisture = analogMoistureTemp;
+
+        digitalMoisture = new DigitalInputDevice(MOISTURE_CONTROLLER_DIGITAL_PIN);
+
+        if (analogMoistureTemp != null) {
+            analogMoisture.addListener(analogInputEvent -> System.out.println("Analog value change: scaled: " + analogInputEvent.getScaledValue()
+                    + "; unscaled: " + analogInputEvent.getUnscaledValue() + "; " + analogInputEvent));
+        }
+
+        digitalMoisture.addListener(digitalInputEvent -> System.out.println("Digital value change: value: " + digitalInputEvent.getValue()
+                + "; active: " + digitalInputEvent.isActive() + "; " + digitalInputEvent));
     }
 
-    public DigitalInput createReader(Context pi4j) {
-        DigitalInputConfig config = DigitalInput.newConfigBuilder(pi4j)
-                .id("moisture-controller-input")
-                .address(MOISTURE_CONTROLLER_PIN)
-                .pull(PullResistance.PULL_UP)
-                .name("MOISTURE-CONTROLLER-INPUT")
-                .build();
+    public void addAnalogListener(DeviceEventConsumer<AnalogInputEvent> listener) {
+        if (analogMoisture != null) {
+            analogMoisture.addListener(listener);
+        }
+    }
 
-        return pi4j.din().create(config);
+    public void addDigitalListener(DeviceEventConsumer<DigitalInputEvent> listener) {
+        digitalMoisture.addListener(listener);
     }
 }
