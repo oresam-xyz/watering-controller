@@ -11,6 +11,7 @@ public class MoistureController {
     private final DigitalInputDevice digitalMoisture;
 
     MoistureController() {
+        // The raspberry pi cannot use analog input, so this try always fails
         AnalogInputDevice analogMoistureTemp;
         try {
             analogMoistureTemp = new AnalogInputDevice(MOISTURE_CONTROLLER_ANALOG_PIN);
@@ -21,8 +22,15 @@ public class MoistureController {
         analogMoisture = analogMoistureTemp;
 
         digitalMoisture = new DigitalInputDevice(MOISTURE_CONTROLLER_DIGITAL_PIN);
+    }
 
-        if (analogMoistureTemp != null) {
+    public boolean isDry() {
+        return digitalMoisture.isActive();
+    }
+
+    public void addDebugListeners() {
+
+        if (analogMoisture != null) {
             analogMoisture.addListener(analogInputEvent -> System.out.println("Analog value change: scaled: " + analogInputEvent.getScaledValue()
                     + "; unscaled: " + analogInputEvent.getUnscaledValue() + "; " + analogInputEvent));
         }

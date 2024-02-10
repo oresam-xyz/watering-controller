@@ -1,19 +1,26 @@
 package org.example;
 
 import com.diozero.api.AnalogInputEvent;
+import com.diozero.util.Diozero;
 
 public class Main {
     public static final int MOISTURE_MIN = 600;
 
     public static final int MAX_EVENT_TIME = 100000000;
-    private static final MoistureController moistureController = new MoistureController();
-    private static final PumpController pumpController = new PumpController();
+    public static final MoistureController moistureController = new MoistureController();
+    public static final PumpController pumpController = new PumpController();
+    public static final Scheduler scheduler = new Scheduler();
 
     public static void main(String[] args) {
 
+        //moistureController.addDebugListeners();
+
         addMoistureListeners();
 
-        pumpController.run();
+        // Run the scheduler for the daily watering check
+        scheduler.runScheduler();
+
+        Diozero.shutdown();
     }
 
     private static void addMoistureListeners() {
@@ -26,12 +33,13 @@ public class Main {
             }
 
             System.out.println("Digital input: " + digitalInputEvent.isActive());
-            if (digitalInputEvent.isActive()) {
-                pumpController.run();
-            }
+//            if (digitalInputEvent.isActive()) {
+//                pumpController.run();
+//            }
         });
     }
 
+    // The raspberry pi cannot use analog input, so this method will never be used
     private static void readMoisture(AnalogInputEvent analogInputEvent) {
         float moistureValue = analogInputEvent.getScaledValue();
 
@@ -49,6 +57,6 @@ public class Main {
         System.out.println("Analog input: moistureValue <= MOISTURE_MIN (" + moistureValue + " <= " + MOISTURE_MIN
                 + "); turning on pump");
 
-        pumpController.run();
+        //pumpController.run();
     }
 }
