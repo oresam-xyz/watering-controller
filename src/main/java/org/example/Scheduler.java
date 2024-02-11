@@ -1,14 +1,14 @@
 package org.example;
 
 import java.time.Instant;
-import java.time.Period;
+import java.time.Duration;
 import java.time.temporal.ChronoUnit;
 import java.util.Calendar;
 
 public class Scheduler {
 
-    private static final Period MAX_PERIOD_WITHOUT_WATERING = Period.ofDays(2);
-    private static final Period MIN_PERIOD_BETWEEN_WATERING = Period.ofHours(20);
+    private static final Duration MAX_PERIOD_WITHOUT_WATERING = Duration.ofDays(2);
+    private static final Duration MIN_PERIOD_BETWEEN_WATERING = Duration.ofHours(20);
 
     public void runScheduler() {
         StateStorage.load();

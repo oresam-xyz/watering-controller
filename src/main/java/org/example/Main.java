@@ -15,7 +15,7 @@ public class Main {
 
         //moistureController.addDebugListeners();
 
-        addMoistureListeners();
+        //addMoistureListeners();
 
         // Run the scheduler for the daily watering check
         scheduler.runScheduler();
