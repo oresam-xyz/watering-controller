@@ -1,4 +1,4 @@
-/state.json
+/state.yaml
 
 target/
 !.mvn/wrapper/maven-wrapper.jar
