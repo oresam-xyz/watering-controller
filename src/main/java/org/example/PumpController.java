@@ -6,7 +6,7 @@ import com.diozero.util.SleepUtil;
 public class PumpController {
     private static final int PUMP_PIN = 4;
     private static final int PUMP_TIME_MS = 60000;
-    private static final int MAX_RUN_COUNT = 48;
+    private static final int MAX_RUN_COUNT = 12;
     private final DigitalOutputDevice pump;
 
     PumpController() {

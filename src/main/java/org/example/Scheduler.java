@@ -8,7 +8,7 @@ import java.util.Calendar;
 public class Scheduler {
 
     private static final Duration MAX_PERIOD_WITHOUT_WATERING = Duration.ofDays(5);
-    private static final Duration MIN_PERIOD_BETWEEN_WATERING = Duration.ofHours(46);
+    private static final Duration MIN_PERIOD_BETWEEN_WATERING = Duration.ofHours(70);
 
     public void runScheduler() {
         StateStorage.load();
