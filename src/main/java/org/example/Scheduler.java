@@ -7,6 +7,12 @@ import java.util.Calendar;
 
 public class Scheduler {
 
+    public static final int MOISTURE_MIN = 600;
+
+    public static final int MAX_EVENT_TIME = 100000000;
+    public static final MoistureController moistureController = new MoistureController();
+    public static final PumpController pumpController = new PumpController();
+    public static final Scheduler scheduler = new Scheduler();
     private static final Duration MAX_PERIOD_WITHOUT_WATERING = Duration.ofDays(5);
     private static final Duration MIN_PERIOD_BETWEEN_WATERING = Duration.ofHours(70);
 
@@ -58,18 +64,18 @@ public class Scheduler {
         StateStorage.setLastCheckDate();
 
         if (shouldRun) {
-            Main.pumpController.run();
+            pumpController.run();
         }
     }
 
     private boolean shouldRun() {
         StateStorage.load();
 
-        if (Main.moistureController.isDry()) {
+        if (moistureController.isDry()) {
 
             if (StateStorage.getLastRunDate().plus(MIN_PERIOD_BETWEEN_WATERING).isBefore(Instant.now())) {
 
-                if (Main.pumpController.canRun()) {
+                if (pumpController.canRun()) {
                     System.out.println("Moisture result: Watered; Reason: Sensor");
                     return true;
 
@@ -85,7 +91,7 @@ public class Scheduler {
 
         if (StateStorage.getLastRunDate().plus(MAX_PERIOD_WITHOUT_WATERING).isBefore(Instant.now())) {
 
-            if (Main.pumpController.canRun()) {
+            if (pumpController.canRun()) {
                 System.out.println("Moisture result: Watered; Reason: Max_days");
                 return true;
 

@@ -9,7 +9,7 @@ public class PumpController {
     private static final int MAX_RUN_COUNT = 12;
     private final DigitalOutputDevice pump;
 
-    PumpController() {
+    public PumpController() {
         pump = new DigitalOutputDevice(PUMP_PIN);
     }
 
