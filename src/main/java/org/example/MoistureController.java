@@ -10,7 +10,7 @@ public class MoistureController {
     private final AnalogInputDevice analogMoisture;
     private final DigitalInputDevice digitalMoisture;
 
-    public MoistureController() {
+    MoistureController() {
         // The raspberry pi cannot use analog input, so this try always fails
         AnalogInputDevice analogMoistureTemp;
         try {
